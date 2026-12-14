@@ -1,0 +1,19 @@
+"""Write one tiny invented holiday for today to /output/entry.txt."""
+
+import os
+
+ENTRY = (
+    "Tiny Trophy Day: award a spoon to the most ordinary object that "
+    "quietly helped you today, with a ceremonial ten-second thank-you speech."
+)
+
+
+def main() -> None:
+    assert 1 <= len(ENTRY) <= 140 and "\n" not in ENTRY
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(ENTRY)
+
+
+if __name__ == "__main__":
+    main()
